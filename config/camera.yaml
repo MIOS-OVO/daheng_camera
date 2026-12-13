@@ -1,0 +1,21 @@
+# opencv 使用普通摄像头，daheng 使用大恒工业相机。
+backend: opencv
+
+capture:
+  preview: true
+  max_frames: 0  # 0 表示持续采集，预览按 Q 或 Esc 退出。
+
+webcam:
+  index: 0
+  video_file: ""  # 可填视频路径作离线测试，相对路径以本 YAML 所在目录为准。
+  width: 640
+  height: 480
+  fps: 30
+  exposure_us: null  # 普通摄像头需通过 V4L2 暴露此控制，填 100 微秒的整数倍。
+  gain: null         # 普通摄像头增益用驱动单位，填整数。null 表示沿用设备设置。
+
+daheng:
+  index: 1          # Galaxy 设备索引从 1 开始。
+  exposure_us: 5000 # 曝光时间，微秒。按相机支持范围填写。
+  gain: 0.0         # 增益，采用相机 Gain 节点的单位。
+  timeout_ms: 3000
